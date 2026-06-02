@@ -1,0 +1,51 @@
+type Phone {
+    id: ID!
+    contact_id: Int!
+    type: String
+    number: String
+}
+
+type Address {
+    id: ID!
+    contact_id: Int!
+    street: String
+    state: String
+    city: String
+    zipCode: String
+}
+
+type Contact {
+    id: ID!
+    name: String!
+    phones: [Phone]
+    addresses: [Address]
+}
+
+input PhoneInput {
+    type: String
+    number: String
+}
+
+input AddressInput {
+    street: String
+    state: String
+    city: String
+    zipCode: String
+}
+
+input ContactInput {
+    name: String!
+    phones: [PhoneInput]
+    addresses: [AddressInput]
+}
+
+type Query {
+    contacts: [Contact]
+    contact(id: ID!): Contact
+}
+
+type Mutation {
+    addContact(input: ContactInput!): Contact
+    editContact(id: ID!, input: ContactInput): Contact
+    deleteContact(id: ID!): Boolean
+}
